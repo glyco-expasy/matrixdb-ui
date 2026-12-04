@@ -17,3 +17,13 @@ const speciesMapping : {[key:string]: string} = {
 }
 
 export default speciesMapping;
+// Interaction types as the API sends them (network_manager.get_interactions). The build keeps one document per pair,
+// so a pair that IntAct supports and IID also predicts is a single interaction of type 3.
+export const INTERACTION_TYPE_LABELS: { [type: number]: string } = {
+    1: 'Experimental',
+    2: 'Predicted',
+    3: 'Experimental and Predicted',
+};
+
+export const interactionTypeLabel = (type: number | undefined): string =>
+    (type !== undefined && INTERACTION_TYPE_LABELS[type]) || 'Experimental';

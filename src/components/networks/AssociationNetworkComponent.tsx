@@ -18,6 +18,7 @@ import cytoscapeLogo from "../../assets/images/cytoscape.png";
 import {faFileDownload} from "@fortawesome/free-solid-svg-icons";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {CSVLink} from "react-csv";
+import {interactionTypeLabel} from "../../commons/constants";
 
 function PartnerOverview(props: any) {
 
@@ -175,7 +176,7 @@ function CytoscapeComponent(props: any) {
                     participant: context.interactors.interactor_mapping[particpantId],
                     id: assocation.id,
                     score: assocation.score,
-                    type: assocation.type === 1 ? 'Experimental' : 'Predicted'
+                    type: interactionTypeLabel(assocation.type)
                 });
                 setAssociationsToDownload(associationsToDownlaod);
             });
