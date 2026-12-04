@@ -10,7 +10,7 @@ import InteractionHeatMapComponent from "../statistics/InteractionHeatMapCompone
 import cytoscapeLogo from "../../assets/images/cytoscape.png";
 import ProteinProteinInteractionComponent from "../statistics/ProteinProteinInteractionComponent";
 import LogoIcon from "../commons/icons/LogoIcon";
-import CirclePacking from "../statistics/BiomoleculeBySpeciesCirclePacking";
+import BiomoleculeBySpeciesBarChart from "../statistics/BiomoleculeBySpeciesBarChart";
 import imexlogo from "../../assets/images/imexlogo.png";
 import ExperimentPieChartComponent from "../statistics/ExperimentPieChartComponent";
 
@@ -295,7 +295,7 @@ function MainContentComponent() {
                                     }}>
                                     Protein, Multimer & Protein Fragments by Species
                                 </Typography>
-                                <CirclePacking
+                                <BiomoleculeBySpeciesBarChart
                                     biomoleculeStatistics={biomoleculeStatistics}
                                 />
                             </Card>}
