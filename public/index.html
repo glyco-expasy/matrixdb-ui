@@ -2,29 +2,97 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <title>MatrixDB – The Extracellular Matrix Interaction Database</title>
     <meta
       name="description"
-      content="MatrixDB - The Extracellular Matrix Interaction Database"
+      content="MatrixDB is a freely available database of interactions involving extracellular matrix proteins and glycosaminoglycans: curated experimental interactions, IMEx data and predicted ECM protein-protein interactions."
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
+    <!-- canonical, og:url, og:title and og:description are updated per page by usePageMetadata (src/commons/seo.ts) -->
+    <link rel="canonical" href="https://matrixdb.univ-lyon1.fr/" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <meta name="theme-color" content="#3f5aa8" />
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>MatrixDB</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MatrixDB" />
+    <meta property="og:url" content="https://matrixdb.univ-lyon1.fr/" />
+    <meta property="og:title" content="MatrixDB – The Extracellular Matrix Interaction Database" />
+    <meta property="og:description" content="Curated and predicted interactions of extracellular matrix proteins and glycosaminoglycans." />
+    <meta property="og:image" content="https://matrixdb.univ-lyon1.fr/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Bioschemas DataCatalog and Dataset, in the static HTML so crawlers that do not run JavaScript (Google Dataset Search) read them -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "DataCatalog",
+          "@id": "https://matrixdb.univ-lyon1.fr/",
+          "http://purl.org/dc/terms/conformsTo": { "@id": "https://bioschemas.org/profiles/DataCatalog/0.3-RELEASE-2019_07_01" },
+          "name": "MatrixDB",
+          "alternateName": "The Extracellular Matrix Interaction Database",
+          "url": "https://matrixdb.univ-lyon1.fr/",
+          "description": "MatrixDB is a freely available database of interactions involving extracellular matrix (ECM) proteins and glycosaminoglycans. It contains experimentally supported interactions curated by MatrixDB, a member of the IMEx consortium, interactions imported from IntAct, and predicted ECM protein-protein interactions from the Integrated Interactions Database (IID), with annotations from UniProtKB, ChEBI, Complex Portal, Bgee and MatrisomeDB.",
+          "keywords": ["extracellular matrix", "ECM", "matrisome", "protein-protein interactions", "protein-glycosaminoglycan interactions", "glycosaminoglycans", "interactome", "molecular interactions", "IMEx"],
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "isAccessibleForFree": true,
+          "provider": [
+            { "@type": "Organization", "name": "SIB Swiss Institute of Bioinformatics", "url": "https://www.sib.swiss" },
+            { "@type": "CollegeOrUniversity", "name": "Université Claude Bernard Lyon 1", "url": "https://www.univ-lyon1.fr" }
+          ],
+          "citation": { "@id": "https://pubmed.ncbi.nlm.nih.gov/39558161/" },
+          "dataset": { "@id": "https://matrixdb.univ-lyon1.fr/#dataset" }
+        },
+        {
+          "@type": "Dataset",
+          "@id": "https://matrixdb.univ-lyon1.fr/#dataset",
+          "http://purl.org/dc/terms/conformsTo": { "@id": "https://bioschemas.org/profiles/Dataset/1.0-RELEASE" },
+          "name": "MatrixDB: extracellular matrix interactions",
+          "identifier": "https://matrixdb.univ-lyon1.fr/",
+          "url": "https://matrixdb.univ-lyon1.fr/",
+          "version": "5.0",
+          "description": "Molecular interactions involving extracellular matrix proteins, glycosaminoglycans, multimers and protein fragments: experimentally supported binary interactions curated to IMEx standards and imported from IntAct, and predicted ECM protein-protein interactions from IID. Biomolecules are annotated from UniProtKB, ChEBI and Complex Portal, with expression data from Bgee and proteomic data and matrisome classification from MatrisomeDB.",
+          "keywords": ["extracellular matrix", "ECM", "matrisome", "protein-protein interactions", "protein-glycosaminoglycan interactions", "glycosaminoglycans", "interactome", "molecular interactions"],
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "isAccessibleForFree": true,
+          "creator": { "@type": "Organization", "name": "MatrixDB", "url": "https://matrixdb.univ-lyon1.fr/" },
+          "provider": [
+            { "@type": "Organization", "name": "SIB Swiss Institute of Bioinformatics", "url": "https://www.sib.swiss" },
+            { "@type": "CollegeOrUniversity", "name": "Université Claude Bernard Lyon 1", "url": "https://www.univ-lyon1.fr" }
+          ],
+          "includedInDataCatalog": { "@id": "https://matrixdb.univ-lyon1.fr/" },
+          "isBasedOn": [
+            { "@type": "Dataset", "name": "IntAct", "url": "https://www.ebi.ac.uk/intact/" },
+            { "@type": "Dataset", "name": "UniProtKB", "url": "https://www.uniprot.org/" },
+            { "@type": "Dataset", "name": "Bgee", "url": "https://www.bgee.org/" },
+            { "@type": "Dataset", "name": "MatrisomeDB", "url": "https://matrisomedb.org/" },
+            { "@type": "Dataset", "name": "Integrated Interactions Database (IID)", "url": "https://iid.ophid.utoronto.ca/" }
+          ],
+          "citation": [
+            {
+              "@type": "ScholarlyArticle",
+              "@id": "https://pubmed.ncbi.nlm.nih.gov/39558161/",
+              "name": "MatrixDB 2024: an increased coverage of extracellular matrix interactions, a new Network Explorer and a new web interface",
+              "author": ["Samarasinghe KW", "Kotlyar M", "Vallet SD", "Hayes C", "Naba A", "Jurisica I", "Lisacek F", "Ricard-Blum S"],
+              "isPartOf": { "@type": "Periodical", "name": "Nucleic Acids Research" },
+              "datePublished": "2025"
+            },
+            {
+              "@type": "ScholarlyArticle",
+              "name": "MatrixDB: integration of new data with a focus on glycosaminoglycan interactions",
+              "isPartOf": { "@type": "Periodical", "name": "Nucleic Acids Research" },
+              "datePublished": "2019",
+              "sameAs": "https://pubmed.ncbi.nlm.nih.gov/30371822/"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <script type="text/javascript">
       if (window.location.href.includes('matrixdb.')) {
         var _paq = window._paq = window._paq || [];
@@ -45,17 +113,7 @@
 
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>MatrixDB, the extracellular matrix interaction database, needs JavaScript to browse interactively. Bulk data are available under CC BY 4.0 from the <a href="/download">download page</a>.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

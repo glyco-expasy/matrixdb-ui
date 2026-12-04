@@ -14,11 +14,13 @@ import AboutComponent from "./components/about/AboutComponent";
 import DownloadComponent from "./components/download/DownloadComponent";
 import NamingComponent from "./components/about/NamingComponent";
 import MainHelp from "./components/help/MainHelp";
+import StaticPageMetadata from "./commons/StaticPageMetadata";
 
 function App() {
 
       return (
         <div className="App">
+            <StaticPageMetadata/>
             <Routes>
                 <Route path="/" element={<MainComponent/>}/>
                 <Route path="/about" element={<AboutComponent/>}/>

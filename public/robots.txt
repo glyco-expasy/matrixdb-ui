@@ -1,3 +1,5 @@
-# https://www.robotstxt.org/robotstxt.html
+# MatrixDB is an open data resource (CC BY 4.0): all pages may be crawled.
 User-agent: *
-Disallow:
+Allow: /
+
+Sitemap: https://matrixdb.univ-lyon1.fr/api/sitemap.xml

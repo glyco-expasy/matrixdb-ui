@@ -1,6 +1,7 @@
 import {useParams} from "react-router";
 import React, {useEffect, useState} from "react";
 import http from "../../commons/http-commons";
+import {publicationMetadata, usePageMetadata} from "../../commons/seo";
 import {
     Box,
     Grid,
@@ -23,6 +24,7 @@ function PublicationComponent() {
     const [interactions, setInteractions] = useState<number>(0);
     const [participants, setParticipants] = useState<number>(0);
     const [evidences, setEvidences] = useState<number>(0);
+    usePageMetadata(publication ? publicationMetadata({...publication, id: publication.publication || publicationId}, interactions) : null);
 
     useEffect(() => {
         http.get("/publications/" + publicationId)

@@ -293,7 +293,8 @@ function ComplexSearchBoxComponents(props: any) {
                 }}>
                     <div style={{
                         display: "flex",
-                        width: "95%"
+                        flex: 1,
+                        minWidth: 0
                     }}>
                     <SearchBoxComponent
                         onClickSearch={onClickSearch}
@@ -304,7 +305,9 @@ function ComplexSearchBoxComponents(props: any) {
                     </div>
                     <div style={{
                         display: "flex",
-                        width: "5%",
+                        flex: "0 0 auto",
+                        paddingLeft: "4px",
+                        paddingRight: "6px",
                         justifyContent: "center",
                         alignItems: "center"
                     }}>
@@ -327,9 +330,7 @@ function ComplexSearchBoxComponents(props: any) {
                     alignItems: "center",
                     paddingBottom: "5px"
                 }}>
-                    <div style={{
-                        width: "80%"
-                    }}>
+                    <div className="search-instructions">
                         <BasicSearchInstructions/>
                     </div>
                 </div>
@@ -344,7 +345,8 @@ function ComplexSearchBoxComponents(props: any) {
                 }}>
                     <div style={{
                         display: "flex",
-                        width: "95%"
+                        flex: 1,
+                        minWidth: 0
                     }}>
                         <SearchBoxComponent
                             onClickSearch={onClickSearch}
@@ -355,7 +357,9 @@ function ComplexSearchBoxComponents(props: any) {
                     </div>
                     <div style={{
                         display: "flex",
-                        width: "5%",
+                        flex: "0 0 auto",
+                        paddingLeft: "4px",
+                        paddingRight: "6px",
                         justifyContent: "center",
                         alignItems: "center"
                     }}>
@@ -378,9 +382,7 @@ function ComplexSearchBoxComponents(props: any) {
                     alignItems: "center",
                     paddingBottom: "5px"
                 }}>
-                    <div style={{
-                        width: "80%"
-                    }}>
+                    <div className="search-instructions">
                         <AdvancedSearchInstructions/>
                     </div>
                 </div>

@@ -1,6 +1,7 @@
 import {useParams} from "react-router";
 import React, {useEffect, useState} from "react";
 import http from "../../commons/http-commons";
+import {experimentMetadata, usePageMetadata} from "../../commons/seo";
 import SearchIcon from "@mui/icons-material/Search";
 import logo from "../../assets/images/matrixdb_logo_medium.png";
 import {
@@ -54,6 +55,7 @@ interface ExperimentToDisplay {
 function ExperimentComponent() {
     const { experimentId } = useParams();
     const [experiment, setExperiment] = useState<ExperimentToDisplay>();
+    usePageMetadata(experiment ? experimentMetadata(experiment.id, experiment.detectionMethod, experiment.pmid) : null);
 
     useEffect(() => {
         http.get("/experiments/" + experimentId)
