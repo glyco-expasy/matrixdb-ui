@@ -135,15 +135,14 @@ function MainContentComponent() {
 
     return (
         <>
-            <div style={{
+            <div className="home-section" style={{
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 paddingTop: '20px',
                 margin: '0 auto',
                 marginBottom: '5px',
-                background: 'var(--mdb-surface)',
-                width: '70%'
+                background: 'var(--mdb-surface)'
             }}>
                 <Typography
                     variant={'body1'}
@@ -304,12 +303,11 @@ function MainContentComponent() {
                 {/*}</div>*/}
             </div>
 
-            <div style={{
+            <div className="home-section" style={{
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 margin: '0 auto',
-                width: '70%',
                 marginBottom: '5px',
                 background: 'var(--mdb-panel)',
                 paddingTop: '5px'
@@ -325,10 +323,10 @@ function MainContentComponent() {
                 </Typography>
                 <Typography
                     variant={'body1'}
+                    className="home-section-text"
                     style={{
                         marginBottom: '5px',
-                        marginTop: '5px',
-                        width: '70%'
+                        marginTop: '5px'
                     }}>
                     <FontAwesomeIcon
                         icon={faCircleNodes}
@@ -342,21 +340,20 @@ function MainContentComponent() {
                 </Typography>
                 <Typography
                     variant={'body1'}
+                    className="home-section-text"
                     style={{
                         marginBottom: '5px',
-                        marginTop: '5px',
-                        width: '70%'
+                        marginTop: '5px'
                     }}>
-                    <img src={cytoscapeLogo} style={{width: '25px', height: 'auto'}}/>
+                    <img src={cytoscapeLogo} alt="" style={{width: '25px', height: 'auto', verticalAlign: 'middle', paddingRight: '5px'}}/>
                     Interaction network export is available as image (svg), tabular (.csv) or Cytoscape (.json) format
                 </Typography>
             </div>
-            <div style={{
+            <div className="home-section" style={{
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 margin: '0 auto',
-                width: '70%',
                 marginBottom: '5px',
                 background: 'var(--mdb-surface)',
                 paddingTop: '5px'
@@ -377,7 +374,7 @@ function MainContentComponent() {
                             <Typography variant="body2" gutterBottom style={{ fontWeight: 'bold' }}>
                                 Interaction Data
                             </Typography>
-                            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                                 <a href="https://matrixdb.univ-lyon1.fr/" target="_blank" rel="noopener noreferrer">
                                     <LogoIcon logoName="matrixdb" width="50" height="auto" />
                                 </a>
@@ -399,7 +396,7 @@ function MainContentComponent() {
                             <Typography variant="body2" gutterBottom style={{ fontWeight: 'bold' }}>
                                 Biomolecule Data
                             </Typography>
-                            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                                 <Box display="flex" flexDirection="column" alignItems="center" mb={2}>
                                     <a href="https://www.uniprot.org/" target="_blank" rel="noopener noreferrer">
                                         <LogoIcon logoName="uniprot" width="30" height="auto" />
@@ -437,13 +434,13 @@ function MainContentComponent() {
                     </Grid>
                     <Grid item xs={12}>
                         <div style={{ display: 'flex', justifyContent: 'center', textAlign: 'center' }}>
-                            <Box display="flex" flexDirection="row" gap={4} mb={2}>
+                            <Box display="flex" flexDirection="row" flexWrap="wrap" justifyContent="center" gap={4} mb={2}>
                             {/* Expression Data */}
                             <div style={{ textAlign: 'center' }}>
                                 <Typography variant="body2" gutterBottom style={{ fontWeight: 'bold' }}>
                                     Expression Data
                                 </Typography>
-                                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px' }}>
+                                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                                     <a href="https://www.bgee.org/" target="_blank" rel="noopener noreferrer">
                                         <LogoIcon logoName="bgee" width="auto" height="30" />
                                     </a>

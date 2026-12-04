@@ -106,5 +106,13 @@ ref-section {
 
 /* phones: charts drawn at a fixed size must not push the page sideways */
 @media (max-width: 720px) {
-  .App svg { max-width: 100%; height: auto; }
+  .App svg:not(.svg-inline--fa) { max-width: 100%; height: auto; }
+}
+
+/* home page sections: 70% of the width on wide screens, full width on phones */
+.home-section { width: 70%; }
+.home-section-text { width: 70%; }
+@media (max-width: 720px) {
+  .home-section { width: 100%; padding-left: 12px; padding-right: 12px; box-sizing: border-box; }
+  .home-section-text { width: 100%; }
 }
