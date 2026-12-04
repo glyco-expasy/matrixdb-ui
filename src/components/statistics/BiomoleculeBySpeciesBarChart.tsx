@@ -35,7 +35,7 @@ const SPECIES_ICONS: { [name: string]: string } = {
 const TYPES: { key: string; label: string; color: string }[] = [
     {key: 'Protein', label: 'Protein', color: '#f89406'},
     {key: 'Multimer', label: 'Multimer', color: '#6a09c5'},
-    {key: 'PFRAG', label: 'Protein fragment', color: '#f5e214'},
+    {key: 'PFRAG', label: 'PFRAG', color: '#f5e214'},
 ];
 
 type Row = { name: string; count: number; percentage: number; folded?: Row[] };
