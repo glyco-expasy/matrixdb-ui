@@ -10,7 +10,7 @@ import InteractionHeatMapComponent from "../statistics/InteractionHeatMapCompone
 import cytoscapeLogo from "../../assets/images/cytoscape.png";
 import ProteinProteinInteractionComponent from "../statistics/ProteinProteinInteractionComponent";
 import LogoIcon from "../commons/icons/LogoIcon";
-import CirclePacking from "../statistics/BiomoleculeBySpeciesCirclePacking";
+import BiomoleculeBySpeciesBarChart from "../statistics/BiomoleculeBySpeciesBarChart";
 import imexlogo from "../../assets/images/imexlogo.png";
 import ExperimentPieChartComponent from "../statistics/ExperimentPieChartComponent";
 
@@ -107,28 +107,27 @@ function MainContentComponent() {
     const cardStyle = {
         display: 'flex',
         flexDirection: 'column',
-        background: '#e7ebef',
-        borderRadius: 0,
+        background: 'var(--mdb-surface)',
+        border: '1px solid var(--mdb-border)',
+        boxShadow: 'var(--mdb-shadow)',
+        borderRadius: 'var(--mdb-radius)',
         height: '330px'
     } as React.CSSProperties;
 
     interface TruncatedListItemTextProps {
-        text: string;
+        text: string | string[];
         url: string;
     }
+    // Text may arrive as a one-element list (Solr multi-valued fields): normalise and cut by CSS, full text in the tooltip.
     const TruncatedListItemText: React.FC<TruncatedListItemTextProps> = ({ text, url }) => {
-        const truncatedText = text.length > 50 ? `${text.substring(0, 50)}...` : text;
+        const full = Array.isArray(text) ? text.join('; ') : String(text ?? '');
 
         return (
-            <Tooltip title={text.length > 50 ? text : ''} arrow>
-                <Typography variant="body2" noWrap>
-                    {text.length > 50 ? (
-                        <a href={url} target="_blank">
-                            {truncatedText}
-                        </a>
-                    ) : (
-                        truncatedText
-                    )}
+            <Tooltip title={full.length > 50 ? full : ''} arrow>
+                <Typography variant="body2" noWrap sx={{ minWidth: 0 }}>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                        {full}
+                    </a>
                 </Typography>
             </Tooltip>
         );
@@ -136,15 +135,14 @@ function MainContentComponent() {
 
     return (
         <>
-            <div style={{
+            <div className="home-section" style={{
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 paddingTop: '20px',
                 margin: '0 auto',
                 marginBottom: '5px',
-                background: 'rgb(237, 239, 245)',
-                width: '70%'
+                background: 'var(--mdb-surface)'
             }}>
                 <Typography
                     variant={'body1'}
@@ -296,7 +294,7 @@ function MainContentComponent() {
                                     }}>
                                     Protein, Multimer & Protein Fragments by Species
                                 </Typography>
-                                <CirclePacking
+                                <BiomoleculeBySpeciesBarChart
                                     biomoleculeStatistics={biomoleculeStatistics}
                                 />
                             </Card>}
@@ -305,14 +303,13 @@ function MainContentComponent() {
                 {/*}</div>*/}
             </div>
 
-            <div style={{
+            <div className="home-section" style={{
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 margin: '0 auto',
-                width: '70%',
                 marginBottom: '5px',
-                background: 'rgb(197,205,229)',
+                background: 'var(--mdb-panel)',
                 paddingTop: '5px'
             }}>
                 <Typography
@@ -326,10 +323,10 @@ function MainContentComponent() {
                 </Typography>
                 <Typography
                     variant={'body1'}
+                    className="home-section-text"
                     style={{
                         marginBottom: '5px',
-                        marginTop: '5px',
-                        width: '70%'
+                        marginTop: '5px'
                     }}>
                     <FontAwesomeIcon
                         icon={faCircleNodes}
@@ -339,27 +336,26 @@ function MainContentComponent() {
                         }}
                         color='green'
                     />
-                    Interaction networks can be built, filtered and modified using <a href="/networks" target="_blank">Network explorer</a>
+                    Interaction networks can be built, filtered and modified using <a href="/networks" target="_blank" rel="noopener noreferrer">Network explorer</a>
                 </Typography>
                 <Typography
                     variant={'body1'}
+                    className="home-section-text"
                     style={{
                         marginBottom: '5px',
-                        marginTop: '5px',
-                        width: '70%'
+                        marginTop: '5px'
                     }}>
-                    <img src={cytoscapeLogo} style={{width: '25px', height: 'auto'}}/>
+                    <img src={cytoscapeLogo} alt="" style={{width: '25px', height: 'auto', verticalAlign: 'middle', paddingRight: '5px'}}/>
                     Interaction network export is available as image (svg), tabular (.csv) or Cytoscape (.json) format
                 </Typography>
             </div>
-            <div style={{
+            <div className="home-section" style={{
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 margin: '0 auto',
-                width: '70%',
                 marginBottom: '5px',
-                background: 'rgb(237, 239, 245)',
+                background: 'var(--mdb-surface)',
                 paddingTop: '5px'
             }}>
                 <Typography
@@ -378,18 +374,18 @@ function MainContentComponent() {
                             <Typography variant="body2" gutterBottom style={{ fontWeight: 'bold' }}>
                                 Interaction Data
                             </Typography>
-                            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px' }}>
-                                <a href="https://matrixdb.univ-lyon1.fr/" target="_blank">
+                            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+                                <a href="https://matrixdb.univ-lyon1.fr/" target="_blank" rel="noopener noreferrer">
                                     <LogoIcon logoName="matrixdb" width="50" height="auto" />
                                 </a>
-                                <a href="https://www.imexconsortium.org/" target="_blank">
+                                <a href="https://www.imexconsortium.org/" target="_blank" rel="noopener noreferrer">
                                     <LogoIcon logoName="imex" width="60" height="auto" />
                                 </a>
-                                <a href="https://www.ebi.ac.uk/intact/" target="_blank">
+                                <a href="https://www.ebi.ac.uk/intact/" target="_blank" rel="noopener noreferrer">
                                     <LogoIcon logoName="intact" width="100" height="auto" />
                                 </a>
                                 <Typography variant="body1">
-                                    <a href="http://iid.ophid.utoronto.ca/" target="_blank">Integrated Interactions Database (IID)</a>
+                                    <a href="http://iid.ophid.utoronto.ca/" target="_blank" rel="noopener noreferrer">Integrated Interactions Database (IID)</a>
                                 </Typography>
                             </div>
                         </div>
@@ -400,7 +396,7 @@ function MainContentComponent() {
                             <Typography variant="body2" gutterBottom style={{ fontWeight: 'bold' }}>
                                 Biomolecule Data
                             </Typography>
-                            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                                 <Box display="flex" flexDirection="column" alignItems="center" mb={2}>
                                     <a href="https://www.uniprot.org/" target="_blank" rel="noopener noreferrer">
                                         <LogoIcon logoName="uniprot" width="30" height="auto" />
@@ -438,13 +434,13 @@ function MainContentComponent() {
                     </Grid>
                     <Grid item xs={12}>
                         <div style={{ display: 'flex', justifyContent: 'center', textAlign: 'center' }}>
-                            <Box display="flex" flexDirection="row" gap={4} mb={2}>
+                            <Box display="flex" flexDirection="row" flexWrap="wrap" justifyContent="center" gap={4} mb={2}>
                             {/* Expression Data */}
                             <div style={{ textAlign: 'center' }}>
                                 <Typography variant="body2" gutterBottom style={{ fontWeight: 'bold' }}>
                                     Expression Data
                                 </Typography>
-                                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px' }}>
+                                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                                     <a href="https://www.bgee.org/" target="_blank" rel="noopener noreferrer">
                                         <LogoIcon logoName="bgee" width="auto" height="30" />
                                     </a>

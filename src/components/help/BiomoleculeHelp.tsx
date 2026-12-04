@@ -70,7 +70,7 @@ function BiomoleculeHelp() {
                     <li>A description of the structure (source: ChEBI)</li>
                     <li>In-house annotation of the GAG sequence</li>
                     <li>Details of cellular location (source: ?)</li>
-                    <li>A depiction of the molecule in the <a href="https://www.ncbi.nlm.nih.gov/glycans/snfg.html" target="_blank">Symbol Nomenclature for Glycans (SNFG)</a></li>
+                    <li>A depiction of the molecule in the <a href="https://www.ncbi.nlm.nih.gov/glycans/snfg.html" target="_blank" rel="noopener noreferrer">Symbol Nomenclature for Glycans (SNFG)</a></li>
                     <li>The GlycoCT encoding of the GAG structure</li>
                     <li>Cross-references to GlyTouCan and ChEBI</li>
                 </ul>
@@ -114,13 +114,13 @@ function BiomoleculeHelp() {
 
                 <Box component="ul" sx={{ pl: 2, mb: 2 }}>
                     <Typography component="li" variant="body2">
-                        <strong>Number of Participants:</strong> counts the number of biomolecules interacting with the subject biomolecule (including self-interactions).
+                        <strong>Number of Participants:</strong> counts the interactions of the subject biomolecule, including self-interactions. As in IntAct, a partner of two forms of the subject (for example a protein and its isoform) counts twice, once per interaction. Every interaction is either experimentally supported or predicted only, so the two counts below add up to the number of participants.
                     </Typography>
                     <Typography component="li" variant="body2">
                         <strong>Number of Experimentally Supported Interactions:</strong> counts the number of interactions with experimental evidence.
                     </Typography>
                     <Typography component="li" variant="body2">
-                        <strong>Number of Predicted Interactions:</strong> counts the number of predicted interactions.
+                        <strong>Number of Predicted Interactions:</strong> counts the interactions that are predicted only. An interaction that is both predicted and experimentally supported is counted as experimentally supported.
                     </Typography>
                 </Box>
 
@@ -153,7 +153,7 @@ function BiomoleculeHelp() {
                             <strong>MI score:</strong> specifies the molecular interaction score when provided by the source database.
                         </Typography>
                         <Typography component="li" variant="body2">
-                            <strong>Type:</strong> specifies whether the interaction is experimentally supported or predicted.
+                            <strong>Type:</strong> specifies whether the interaction is experimentally supported, predicted, or both (Experimental and Predicted).
                         </Typography>
                     </Box>
                     <Typography variant="caption" display="block" paragraph>

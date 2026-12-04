@@ -6,6 +6,7 @@ import {Tooltip, Typography} from "@mui/material";
 import {CSVLink} from "react-csv";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faFileDownload} from "@fortawesome/free-solid-svg-icons";
+import {INTERACTION_TYPE_LABELS, interactionTypeLabel} from "../../commons/constants";
 
 const mapStateToProps = (state: RootState) => ({
     network: state.network,
@@ -81,7 +82,7 @@ const AssociationListComponent : React.FC<AssociationListProps> = ({
             rowData.score.push(interaction.score);
 
             if(!rowData.type) rowData.type = [];
-            rowData.type.push(interaction.type === 1 ? "Experimental" : "Predicted")
+            rowData.type.push(interactionTypeLabel(interaction.type))
 
             if(!rowData.directlySupportedBy) rowData.directlySupportedBy = [];
             rowData.directlySupportedBy.push(...directlySupported);
@@ -107,7 +108,7 @@ const AssociationListComponent : React.FC<AssociationListProps> = ({
                 participantName: interactor_name_mapping[particpantId],
                 id: interaction.id,
                 score: interaction.score,
-                type: interaction.type === 1 ? 'Experimental' : 'Predicted'
+                type: interactionTypeLabel(interaction.type)
             });
         });
         setInteractionsToDownload(interactionsToDownload);
@@ -120,7 +121,7 @@ const AssociationListComponent : React.FC<AssociationListProps> = ({
             {
                 field: 'id',
                 headerName: 'Participant',
-                width: 600,
+                flex: 2, minWidth: 220,
                 renderCell: (params: any) =>  (
                     <>
                         <a href={process.env.REACT_APP_PUBLIC_URL+"biomolecule/"+network.context.interactors.interactor_mapping[params.value]}>
@@ -130,7 +131,7 @@ const AssociationListComponent : React.FC<AssociationListProps> = ({
             {
                 field: 'interactions',
                 headerName: 'Interactions',
-                width: 350,
+                flex: 1.4, minWidth: 190,
                 renderCell: (params: any) =>  (
                         <div style={{ display: 'flex', flexDirection: 'column' }}>
                             {
@@ -151,7 +152,7 @@ const AssociationListComponent : React.FC<AssociationListProps> = ({
             {
                 field: 'directlySupportedBy',
                 headerName: 'Non-expanded',
-                width: 200,
+                flex: 1, minWidth: 130,
                 renderCell: (params: any) =>  (
                     <>
                         {
@@ -181,7 +182,7 @@ const AssociationListComponent : React.FC<AssociationListProps> = ({
                                         sx: {
                                             background: '#fff',
                                             backgroundColor: '#ffffff',
-                                            boxShadow: '0 2px 5px rgba(0, 0, 0, 0.1)',
+                                            boxShadow: 'var(--mdb-shadow)',
                                             maxWidth: '400px',
                                             border: '1px solid rgba(0, 0, 0, 0.1)'
                                         }
@@ -203,7 +204,7 @@ const AssociationListComponent : React.FC<AssociationListProps> = ({
             {
                 field: 'spokeExpandedFrom',
                 headerName: 'Spoke Expanded',
-                width: 200,
+                flex: 1, minWidth: 130,
                 renderCell: (params: any) =>  (
                     <>
                         {
@@ -233,7 +234,7 @@ const AssociationListComponent : React.FC<AssociationListProps> = ({
                                         sx: {
                                             background: '#fff',
                                             backgroundColor: '#ffffff',
-                                            boxShadow: '0 2px 5px rgba(0, 0, 0, 0.1)',
+                                            boxShadow: 'var(--mdb-shadow)',
                                             maxWidth: '400px',
                                             border: '1px solid rgba(0, 0, 0, 0.1)'
                                         }
@@ -255,7 +256,7 @@ const AssociationListComponent : React.FC<AssociationListProps> = ({
             {
                 field: 'score',
                 headerName: 'MI Score',
-                width: 100,
+                flex: 0.6, minWidth: 90,
                 renderCell: (params: any) =>  (
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                         {
@@ -276,14 +277,14 @@ const AssociationListComponent : React.FC<AssociationListProps> = ({
             {
                 field: 'type',
                 headerName: 'Type',
-                width: 120,
+                flex: 0.7, minWidth: 100,
                 renderCell: (params: any) =>  (
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                         {
                             params.value.map((type: string) => (
                                 <div style={{
                                     display: 'flex',
-                                    color: type === 'Experimental' ? "black" : "red",
+                                    color: type === INTERACTION_TYPE_LABELS[2] ? "red" : "black",
                                     fontWeight: 'bold'
                                 }}>
                                     {type}
@@ -328,7 +329,7 @@ const AssociationListComponent : React.FC<AssociationListProps> = ({
             directlySupportedBy: directlySupported,
             spokeExpandedFrom: spokeExpandedFrom,
             score: interaction.score,
-            type:  interaction.type === 1 ? "Experimental" : "Predicted"
+            type: interactionTypeLabel(interaction.type)
         }
     });*/
 
