@@ -58,18 +58,18 @@ function SearchComponent() {
         <>
             { currentPath === '/' &&
                 <div className={"App App-search"}>
-                        <div style={{textAlign: 'center'}}>
+                        <div className="search-intro">
                             <h2>The extracellular matrix interaction database</h2>
                             <h4>Database focused on interactions established by extracellular matrix proteins, proteoglycans and glycosaminoglycans</h4>
-                            <Typography variant="body2" component="div" style={{ display: 'inline-flex', alignItems: 'center' }}>
-                                <span style={{ marginLeft: '8px' }}>MatrixDB is a member of the International Molecular Exchange consortium</span>
+                            <Typography variant="body2" component="div" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                                <span>MatrixDB is a member of the International Molecular Exchange consortium</span>
                                 <a href="https://www.imexconsortium.org/" target="_blank" rel="noopener noreferrer">
                                     <LogoIcon logoName="imex" width="60" height="auto" />
                                 </a>
 
                             </Typography>
                         </div>
-                        <div style={{width: '70%'}}>
+                        <div className="search-column">
                             <ComplexSearchBoxComponent
                                 searchMode={searchMode}
                                 onLaunchSearch={launchSearch}
@@ -93,17 +93,14 @@ function SearchComponent() {
                         searchDone && Object.keys(searchResults).length > 0 &&
                         <>
                             <div className={"App App-search"}>
-                                <div style={{
-                                    paddingTop: '10px',
-                                    width: '70%'
-                                }}>
+                                <div className="search-column" style={{paddingTop: '10px'}}>
                                     <ComplexSearchBoxComponent
                                         searchMode={searchMode}
                                         onLaunchSearch={launchSearch}
                                         searchQuery={searchQuery}
                                     />
                                 </div>
-                                <div style={{width: '70%'}}>
+                                <div className="search-column">
                                     <ResultComponent
                                         searchQuery={searchQuery}
                                         searchResults={searchResults}

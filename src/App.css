@@ -116,3 +116,15 @@ ref-section {
   .home-section { width: 100%; padding-left: 12px; padding-right: 12px; box-sizing: border-box; }
   .home-section-text { width: 100%; }
 }
+
+/* search: 70% of the width on wide screens; on phones the box and the results use the full width */
+.search-intro { text-align: center; }
+.search-column { width: 70%; }
+.search-instructions { width: 80%; }
+@media (max-width: 720px) {
+  .search-intro { padding: 0 12px; }
+  .search-intro h2 { font-size: 1.4rem; margin: 0 0 8px; }
+  .search-intro h4 { font-size: 0.95rem; margin: 0 0 10px; }
+  .search-column { width: 100%; padding: 0 8px; box-sizing: border-box; }
+  .search-instructions { width: 100%; padding: 0 12px; box-sizing: border-box; }
+}
