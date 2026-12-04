@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {useParams} from "react-router";
 import http from "../../commons/http-commons";
+import {biomoleculeMetadata, usePageMetadata} from "../../commons/seo";
 
 import {
     List,
@@ -27,6 +28,7 @@ function BiomoleculeComponent() {
     const [biomolecule, setBiomolecule] = useState<any>(null);
 
     const navigate = useNavigate();
+    usePageMetadata(biomolecule ? biomoleculeMetadata(biomolecule) : null);
 
     useEffect(() => {
         if(!biomolecule) {

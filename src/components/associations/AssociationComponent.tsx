@@ -1,6 +1,7 @@
 import {useParams} from "react-router";
 import React, {useEffect, useState} from "react";
 import http from "../../commons/http-commons";
+import {associationMetadata, usePageMetadata} from "../../commons/seo";
 import {
     Box,
     Grid,
@@ -31,6 +32,7 @@ interface AssociationToDisplay {
 function AssociationComponent() {
     const { associationId } = useParams();
     const [association, setAssociation] = useState<AssociationToDisplay>();
+    usePageMetadata(association ? associationMetadata(association.id, association.participants) : null);
 
     useEffect(() => {
         http.get("/associations/" + associationId)
