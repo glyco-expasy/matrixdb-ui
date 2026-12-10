@@ -1,0 +1,56 @@
+name: Deploy to viktor-test
+
+# Manual: run it from the Actions tab on the branch to deploy (normally release/1.0.0).
+# Sends the checked-out files to $DEPLOY_PATH/ui over SSH, then builds the UI image and restarts it next to the API stack.
+# The API stack, the proxy and the compose override come from the matrixdb-api repository (deploy/viktor-test/):
+# deploy the API once before the first UI deploy. REACT_APP_BASE_URL=/api is set in that override.
+on:
+  workflow_dispatch:
+
+concurrency: deploy-viktor-test
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: viktor-test
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SSH setup
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          [[ "$DEPLOY_PATH" =~ ^/[A-Za-z0-9._/-]+$ ]] || { echo "DEPLOY_PATH must be an absolute path"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf 'Host target\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n' \
+            "$DEPLOY_HOST" "$DEPLOY_USER" > ~/.ssh/config
+
+      - name: Send the files
+        run: |
+          git archive --format=tar HEAD | ssh target "set -e; d='$DEPLOY_PATH/ui'; mkdir -p \"\$d\"
+            find \"\$d\" -mindepth 1 -maxdepth 1 ! -name .env -exec rm -rf {} +
+            tar -x -C \"\$d\""
+
+      - name: Build and restart
+        run: |
+          ssh target "set -e; cd '$DEPLOY_PATH/api'
+            [ -f deploy/viktor-test/docker-compose.override.yml ] || { echo 'deploy the API first (matrixdb-api workflow)' >&2; exit 1; }
+            docker compose -f docker-compose.yml -f deploy/viktor-test/docker-compose.override.yml up -d --build ui caddy"
+
+      - name: Smoke test
+        run: |
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://$DEPLOY_HOST/" || true)
+            echo "attempt $i: HTTP $code"; [ "$code" = 200 ] && exit 0; sleep 10
+          done
+          exit 1
