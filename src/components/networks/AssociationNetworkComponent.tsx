@@ -99,7 +99,8 @@ function AssociationOverview(props: any) {
     }
 }
 
-// An interaction that is both experimental and predicted (type 3) is drawn as two parallel edges, one of each kind.
+// An interaction that is both experimental and predicted (type 3) is drawn as two edges on top of each other, one of each kind
+// (dashed in black and in red, see the styles below).
 function edgeElements(association: any, source: any, target: any) {
     const edge = (type: string, double: boolean) => ({
         data: {source, target, label: association.id, type, double}
@@ -169,11 +170,11 @@ function Legend(){
                     <span>Predicted Interactions</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
-                    <div style={{ width: '20px', marginRight: '10px' }}>
-                        <div style={{ borderTop: '2px solid black', marginBottom: '3px' }}></div>
-                        <div style={{ borderTop: '2px solid red' }}></div>
-                    </div>
-                    <span>Experimental and predicted (two lines)</span>
+                    <div style={{
+                        width: '20px', height: '2px', marginRight: '10px',
+                        background: 'repeating-linear-gradient(90deg, black 0 4px, red 4px 8px)'
+                    }}></div>
+                    <span>Experimental and predicted</span>
                 </div>
             </CardContent>
         </Card>
@@ -519,12 +520,20 @@ function CytoscapeComponent(props: any) {
                         },
                     },
                     {
-                        // experimental + predicted: two parallel lines, spread apart
+                        // experimental + predicted: two dashed edges on top of each other, the red dashes in the gaps of the
+                        // black ones, so the line reads as alternating black and red
                         selector: 'edge[?double]',
                         style: {
-                            'curve-style': 'bezier',
-                            'control-point-step-size': 7,
-                            width: "1.5px"
+                            'curve-style': 'straight',
+                            'line-style': 'dashed',
+                            'line-dash-pattern': [6, 6],
+                            width: "2px"
+                        },
+                    },
+                    {
+                        selector: 'edge[?double][type="predicted"]',
+                        style: {
+                            'line-dash-offset': 6
                         },
                     },
                     {
