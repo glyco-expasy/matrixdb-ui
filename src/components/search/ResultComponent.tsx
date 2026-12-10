@@ -406,7 +406,7 @@ function ResultComponent(props : any) {
                                                             width: '100%', maxWidth: '500px'
                                                         }}>
                                                             {result.species && (
-                                                                <div style={{ flex: '10%', paddingRight: '10px' }}>
+                                                                <div style={{ flex: '0 0 30px', paddingRight: '10px' }}>
                                                                     <SpeciesIcon
                                                                         speciesId={speciesMapping[result.species.toString()]}
                                                                         width={'20px'}
@@ -415,7 +415,7 @@ function ResultComponent(props : any) {
                                                                 </div>
                                                             )}
                                                             {!result.species && (
-                                                                <div style={{ flex: '10%', paddingRight: '10px' }}>
+                                                                <div style={{ flex: '0 0 30px', paddingRight: '10px' }}>
                                                                     <SpeciesIcon
                                                                         speciesId={'-1'}
                                                                         width={'15px'}
@@ -423,12 +423,12 @@ function ResultComponent(props : any) {
                                                                     />
                                                                 </div>
                                                             )}
-                                                            <div style={{ flex: '60%' }}>
+                                                            <div style={{ flex: '1 1 0', minWidth: 0 }}>
                                                                 <a href={`/biomolecule/${result.biomolecule_id}`} color="inherit">
                                                                     {displayName(result)}
                                                                 </a>
                                                             </div>
-                                                            <div style={{ flex: '20%' }}>
+                                                            <div style={{ flex: '0 0 48px', textAlign: 'right' }}>
                                                                 <Typography variant="caption">
                                                                     <strong>{result.interaction_count}</strong>
                                                                 </Typography>
@@ -492,7 +492,7 @@ function ResultComponent(props : any) {
                                                                 marginBottom: '10px'
                                                             }}>
                                                                 {result.species && (
-                                                                    <div style={{ flex: '10%', paddingRight: '10px' }}>
+                                                                    <div style={{ flex: '0 0 30px', paddingRight: '10px' }}>
                                                                         <SpeciesIcon
                                                                             speciesId={speciesMapping[result.species]}
                                                                             width={'20px'}
@@ -501,7 +501,7 @@ function ResultComponent(props : any) {
                                                                     </div>
                                                                 )}
                                                                 {!result.species && (
-                                                                    <div style={{ flex: '10%', paddingRight: '10px' }}>
+                                                                    <div style={{ flex: '0 0 30px', paddingRight: '10px' }}>
                                                                         <SpeciesIcon
                                                                             speciesId={'-1'}
                                                                             width={'15px'}
@@ -509,12 +509,12 @@ function ResultComponent(props : any) {
                                                                         />
                                                                     </div>
                                                                 )}
-                                                                <div style={{ flex: '60%' }}>
+                                                                <div style={{ flex: '1 1 0', minWidth: 0 }}>
                                                                     <a href={`/biomolecule/${result.biomolecule_id}`} color="inherit">
                                                                         {displayName(result)}
                                                                     </a>
                                                                 </div>
-                                                                <div style={{ flex: '20%' }}>
+                                                                <div style={{ flex: '0 0 48px', textAlign: 'right' }}>
                                                                     <Typography variant="caption">
                                                                         <strong>{result.interaction_count}</strong>
                                                                     </Typography>
