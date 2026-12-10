@@ -86,12 +86,34 @@ function AssociationOverview(props: any) {
                             <strong>Predicted</strong>
                         </Typography>
                     }
+                    {
+                        association.type && association.type === 3 && <Typography variant="body2" color="#946011">
+                            <strong>Experimental and predicted</strong>
+                        </Typography>
+                    }
                 </CardContent>
             </Card>
         );
     } else {
         return <></>
     }
+}
+
+// An interaction that is both experimental and predicted (type 3) is drawn as two parallel edges, one of each kind.
+function edgeElements(association: any, source: any, target: any) {
+    const edge = (type: string, double: boolean) => ({
+        data: {source, target, label: association.id, type, double}
+    });
+    if (association.type === 3) {
+        return [edge('experimental', true), edge('predicted', true)];
+    }
+    return [edge(association.type === 2 ? 'predicted' : 'experimental', false)];
+}
+
+// "Q14031-2" is an isoform of "Q14031": same accession before the dash
+function isIsoformOf(accession: string | undefined, selected: string | undefined) {
+    if (!accession || !selected || accession === selected) return false;
+    return accession.includes('-') && accession.split('-')[0] === selected.split('-')[0];
 }
 
 function Legend(){
@@ -131,12 +153,27 @@ function Legend(){
                     <span>Other</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}>
+                    <div style={{ width: '20px', height: '20px', borderRadius: '50%', backgroundColor: 'green', marginRight: '10px' }}></div>
+                    <span>Selected biomolecule</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}>
+                    <div style={{ width: '16px', height: '16px', borderRadius: '50%', backgroundColor: '#9bd89b', border: '2px solid green', marginRight: '10px' }}></div>
+                    <span>Isoform of the selected biomolecule</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}>
                     <hr style={{ width: '20px', border: '2px solid black', marginRight: '10px' }} />
                     <span>Experimentally Supported</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center' }}>
+                <div style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}>
                     <hr style={{ width: '20px', border: '2px solid red', marginRight: '10px' }} />
                     <span>Predicted Interactions</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                    <div style={{ width: '20px', marginRight: '10px' }}>
+                        <div style={{ borderTop: '2px solid black', marginBottom: '3px' }}></div>
+                        <div style={{ borderTop: '2px solid red' }}></div>
+                    </div>
+                    <span>Experimental and predicted (two lines)</span>
                 </div>
             </CardContent>
         </Card>
@@ -351,7 +388,8 @@ function CytoscapeComponent(props: any) {
                             id: participant.id,
                             mdbId: participantId,
                             label: participant.name,
-                            type: participant.type
+                            type: participant.type,
+                            isoform: isIsoformOf(participantId, biomoleculeId)
                         }
                     });
                 }
@@ -369,14 +407,7 @@ function CytoscapeComponent(props: any) {
                     } else {
                         secondParticipant = association.participants[1];
                     }
-                    associationsToDraw.push({
-                        data: {
-                            source: firstParticipant,
-                            target: secondParticipant,
-                            label: association.id,
-                            type: association.type && association.type === 2 ? 'predicted' : 'experimental'
-                        }
-                    });
+                    associationsToDraw.push(...edgeElements(association, firstParticipant, secondParticipant));
                 });
             } else {
                 associations.forEach((association: any) => {
@@ -401,17 +432,10 @@ function CytoscapeComponent(props: any) {
                         }
                     }
 
-                    associationsToDraw.push({
-                        data: {
-                            source: firstParticipant,
-                            target: secondParticipant,
-                            label: association.id,
-                            type: association.type && association.type === 2 ? 'predicted' : 'experimental'
-                        }
-                    });
+                    associationsToDraw.push(...edgeElements(association, firstParticipant, secondParticipant));
                 });
             }
-            setFilteredAssociations(associationsToDraw.length);
+            setFilteredAssociations(quickSearchAssociations ? quickSearchAssociations.length : associations.length);
 
             elements.push(...participantsToDraw);
             elements.push(...associationsToDraw);
@@ -492,6 +516,24 @@ function CytoscapeComponent(props: any) {
                         style: {
                             width: "1px",
                             'line-color': 'red'
+                        },
+                    },
+                    {
+                        // experimental + predicted: two parallel lines, spread apart
+                        selector: 'edge[?double]',
+                        style: {
+                            'curve-style': 'bezier',
+                            'control-point-step-size': 7,
+                            width: "1.5px"
+                        },
+                    },
+                    {
+                        // isoform of the selected biomolecule
+                        selector: 'node[?isoform]',
+                        style: {
+                            'background-color': '#9bd89b !important',
+                            'border-width': 2,
+                            'border-color': 'green',
                         },
                     },
                 ],
